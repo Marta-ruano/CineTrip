@@ -15,7 +15,7 @@ Developed as a personal initiative to combine two of my main interests, cinema a
 
 Have you ever watched a movie and wondered where it was actually filmed?
 
-CineTrip is a web application that allows users to search for movies and TV series and explore their filming locations through an interactive world map.
+CineTrip is a web application that allows users to search for movies and TV series and discover their filming locations through an interactive world map.
 
 The application retrieves geographical information from Wikidata, processes the data using Python and Pandas, and stores the information in a SQLite database.
 
@@ -23,16 +23,16 @@ FastAPI connects the backend with the web interface, while Leaflet allows users 
 
 ## Application preview
 
-![CineTrip](./CineTrip_Carteles.png)
+![CineTrip](./CineTrip/static/carteles/CineTrip_Carteles.png)
 
 ## Objectives
 
-- Explore and retrieve open data from Wikidata.
+- Retrieve and explore open data from Wikidata.
 - Process and clean geographical information using Python.
 - Design and implement a relational database.
 - Develop an ETL process for data extraction, transformation and loading.
 - Integrate a REST API with an interactive web application.
-- Represent geographical data through an interactive map.
+- Represent geographical information through an interactive map.
 
 ---
 
@@ -42,7 +42,7 @@ FastAPI connects the backend with the web interface, while Leaflet allows users 
 
 The first stage focuses on retrieving information about movies, TV series and their filming locations through the Wikidata API.
 
-Each production is associated with a unique Wikidata identifier, which allows the application to retrieve its filming locations and geographical coordinates.
+Each production is associated with a unique Wikidata identifier, which allows the application to retrieve its filming locations and their geographical coordinates.
 
 The extracted information is stored in JSON format for further processing.
 
@@ -70,6 +70,8 @@ The backend was developed using FastAPI to manage communication between the data
 
 The application retrieves the initial catalogue from SQLite and allows users to search for additional movies and TV series directly through Wikidata.
 
+The API also provides access to filming locations and geographical information associated with each production.
+
 ![FastAPI](https://img.shields.io/badge/FastAPI-E5DAF5?style=flat-square)
 ![REST API](https://img.shields.io/badge/REST%20API-E5DAF5?style=flat-square)
 ![Uvicorn](https://img.shields.io/badge/Uvicorn-E5DAF5?style=flat-square)
@@ -80,7 +82,7 @@ The web interface was developed using HTML, CSS and JavaScript, together with Le
 
 Users can select a movie, explore its filming locations, interact with geographical markers and discover where different productions were filmed.
 
-Nearby locations are grouped to make the information easier to explore.
+Nearby locations are grouped to make the information easier to explore and interpret.
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-D4E5F7?style=flat-square)
 ![Leaflet](https://img.shields.io/badge/Leaflet-D4E5F7?style=flat-square)
@@ -88,6 +90,16 @@ Nearby locations are grouped to make the information easier to explore.
 ![CSS](https://img.shields.io/badge/CSS-D4E5F7?style=flat-square)
 
 ---
+
+## Movies & TV Series
+
+The initial catalogue includes seven productions filmed in different parts of the world.
+
+| Mamma Mia! | La La Land | Interstellar | Friends | The Amazing Spider-Man | The Dark Knight | Star Wars III |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="./CineTrip/static/carteles/Q188850.jpg" width="115"> | <img src="./CineTrip/static/carteles/Q20856802.jpg" width="115"> | <img src="./CineTrip/static/carteles/Q13417189.jpg" width="115"> | <img src="./CineTrip/static/carteles/Q79784.jpg" width="115"> | <img src="./CineTrip/static/carteles/Q229808.jpg" width="115"> | <img src="./CineTrip/static/carteles/Q163872.jpg" width="115"> | <img src="./CineTrip/static/carteles/Q42051.jpg" width="115"> |
+
+Additional movies and TV series can be explored through the search functionality, depending on the information available on Wikidata.
 
 ## Main features
 
@@ -101,20 +113,6 @@ Nearby locations are grouped to make the information easier to explore.
 | Offline Access | Explore the local catalogue and general world map without an internet connection. |
 | Data Updates | Update the local database through the ETL process. |
 
-## Movies & TV Series
-
-The initial catalogue includes seven productions filmed in different parts of the world.
-
-| Mamma Mia! | La La Land | Interstellar | Friends |
-| :---: | :---: | :---: | :---: |
-| ![Mamma Mia](./static/carteles/Q188850.jpg) | ![La La Land](./static/carteles/Q20856802.jpg) | ![Interstellar](./static/carteles/Q13417189.jpg) | ![Friends](./static/carteles/Q79784.jpg) |
-
-| The Amazing Spider-Man | The Dark Knight | Star Wars III |
-| :---: | :---: | :---: |
-| ![Spider-Man](./static/carteles/Q229808.jpg) | ![The Dark Knight](./static/carteles/Q163872.jpg) | ![Star Wars](./static/carteles/Q42051.jpg) |
-
-Additional movies and TV series can be explored through the search functionality, depending on the information available on Wikidata.
-
 ## Tools & Libraries
 
 | Technology | Purpose |
@@ -127,7 +125,7 @@ Additional movies and TV series can be explored through the search functionality
 | Wikidata | Open data extraction and geographical information. |
 | Leaflet | Interactive geographical data visualisation. |
 | OpenStreetMap | Detailed geographical maps. |
-| Natural Earth | World map geographical data. |
+| Natural Earth | World geographical data. |
 | HTML & CSS | Web structure and interface design. |
 | JavaScript | User interaction and communication with the backend. |
 
@@ -138,26 +136,27 @@ Additional movies and TV series can be explored through the search functionality
 ```text
 CineTrip/
 │
-├── data/
-│   ├── titulos.json        # Movie and TV series catalogue
-│   ├── rodajes.json        # Extracted filming location data
-│   └── cinetrip.db         # SQLite database generated locally
+├── CineTrip/
+│   │
+│   ├── data/
+│   │   ├── titulos.json        # Movie and TV series catalogue
+│   │   ├── rodajes.json        # Extracted filming location data
+│   │   └── cinetrip.db         # SQLite database
+│   │
+│   ├── static/
+│   │   ├── carteles/           # Movie posters and application preview
+│   │   ├── recursos/           # Map resources and external libraries
+│   │   ├── index.html          # Main web interface
+│   │   ├── estilo.css          # Application styling
+│   │   ├── mapa.js             # Interactive map functionality
+│   │   └── buscar.js           # Search functionality
+│   │
+│   ├── main.py                 # FastAPI application
+│   ├── wikidata.py             # Wikidata API integration
+│   ├── etl.py                  # Data processing and database generation
+│   ├── requirements.txt        # Python dependencies
+│   └── CREDITOS.txt            # Image sources and credits
 │
-├── static/
-│   ├── carteles/           # Movie and TV series posters
-│   ├── recursos/           # Map resources and libraries
-│   ├── index.html          # Main web interface
-│   ├── estilo.css          # Application styling
-│   ├── mapa.js             # Interactive map
-│   └── buscar.js           # Search functionality
-│
-├── main.py                 # FastAPI application
-├── wikidata.py             # Wikidata API integration
-├── etl.py                  # Data processing and database generation
-├── requirements.txt        # Python dependencies
-├── CREDITOS.txt            # Image sources and credits
-├── CineTrip_Carteles.png   # Application preview
-├── .gitignore
 └── README.md
 ```
 
@@ -173,7 +172,7 @@ The availability and accuracy of filming locations depend on the information rec
 
 The filming location for Friends was added manually using an additional [published source](https://www.latimes.com/entertainment-arts/tv/story/2020-02-21/friends-reunion-special-hbo-max-jennifer-aniston).
 
-Movie posters belong to their respective copyright holders. Image sources are available in [CREDITOS.txt](./CREDITOS.txt).
+Movie posters belong to their respective copyright holders. Image sources are available in [CREDITOS.txt](./CineTrip/CREDITOS.txt).
 
 ---
 
@@ -189,10 +188,10 @@ Movie posters belong to their respective copyright holders. Image sources are av
 
 ```bash
 git clone https://github.com/Marta-ruano/CineTrip.git
-cd CineTrip
+cd CineTrip/CineTrip
 ```
 
-Alternatively, download the repository as a ZIP file, extract its contents and open a terminal inside the project folder.
+Alternatively, download the repository as a ZIP file, extract its contents and open a terminal inside the folder containing `main.py` and `requirements.txt`.
 
 ### 2. Create and activate a virtual environment
 
@@ -225,7 +224,7 @@ python -m pip install -r requirements.txt
 
 ### 4. Generate the database
 
-Run the ETL process to retrieve and process the information from Wikidata.
+Run the ETL process to retrieve and process the latest available information from Wikidata.
 
 ```bash
 python etl.py
@@ -245,9 +244,8 @@ python -m uvicorn main:app --reload
 
 Open the application in your browser.
 
-[Open CineTrip](http://127.0.0.1:8000)
-
-[View API Documentation](http://127.0.0.1:8000/docs)
+- [Open CineTrip](http://127.0.0.1:8000)
+- [View API Documentation](http://127.0.0.1:8000/docs)
 
 The application requires the local server to be running. Do not open `index.html` directly.
 
@@ -283,6 +281,8 @@ python -m uvicorn main:app --reload
 Run `python etl.py` again to update the local database with the latest available information from Wikidata.
 
 The local catalogue and general world map can be accessed offline after installation. Additional searches and detailed street maps require an internet connection.
+
+Additional search results are displayed temporarily and are not permanently stored in the database.
 
 ---
 
