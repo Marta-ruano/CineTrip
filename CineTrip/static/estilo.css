@@ -1,0 +1,234 @@
+:root {
+  --rosa: #f8b6bf;
+  --frambuesa: #bf1e62;
+  --agua: #95d5d1;
+  --texto: #392437;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  width: 91%;
+  max-width: 1550px;
+  min-width: 960px;
+  color: var(--texto);
+  background: #fffcf8;
+  font:
+    16px Arial,
+    sans-serif;
+}
+header,
+form,
+nav,
+#lugares,
+.marca {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  height: 86px;
+  border-bottom: 1px solid #e8d9d8;
+}
+.marca {
+  font-weight: 900;
+  color: var(--frambuesa);
+  font-size: 35px;
+  letter-spacing: -2px;
+  gap: 8px;
+}
+.marca span {
+  font-size: 30px;
+}
+.busqueda {
+  position: relative;
+  width: 435px;
+}
+form {
+  border: 1px solid #e2cbd0;
+  border-radius: 28px;
+  background: white;
+  padding: 4px;
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: transparent;
+}
+button {
+  cursor: pointer;
+}
+input {
+  flex: 1;
+  padding: 8px 14px;
+  outline: 0;
+}
+form:focus-within {
+  outline: 2px solid var(--rosa);
+}
+form button {
+  background: var(--frambuesa);
+  padding: 10px 24px;
+  color: white;
+  font-weight: bold;
+  border-radius: 22px;
+}
+#resultados {
+  position: absolute;
+  top: 52px;
+  z-index: 5;
+  width: 100%;
+  background: white;
+  box-shadow: 0 10px 25px #50233525;
+  border-radius: 12px;
+  max-height: 430px;
+  overflow: auto;
+  padding: 7px;
+}
+#resultados button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  font-weight: bold;
+}
+#resultados small {
+  display: block;
+  padding: 6px;
+  color: #6a5960;
+  font-weight: 400;
+}
+#resultados button:hover {
+  background: #fff1f4;
+}
+h1 {
+  font-size: clamp(44px, 4.2vw, 70px);
+  letter-spacing: -0.06em;
+  margin: 22px 0 16px;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 25px 0 15px;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 1.4vw, 24px);
+  margin-bottom: 36px;
+}
+nav button {
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 600;
+  line-height: 1.28;
+  text-align: left;
+  padding: 0;
+}
+nav img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 10px;
+}
+nav button:hover,
+nav button[aria-pressed="true"] {
+  color: var(--frambuesa);
+}
+nav button:hover img {
+  outline: 3px solid var(--rosa);
+}
+nav button[aria-pressed="true"] img {
+  outline: 3px solid var(--frambuesa);
+  outline-offset: 2px;
+}
+#filtro {
+  margin-bottom: 16px;
+}
+#filtro button {
+  color: var(--frambuesa);
+  margin-left: 15px;
+  text-decoration: underline;
+}
+#mapa {
+  height: clamp(415px, calc(100vh - 337px), 750px);
+  background: var(--agua);
+  z-index: 0;
+  border-radius: 18px;
+}
+.punto {
+  background: var(--frambuesa);
+  border: 2px solid white;
+  box-shadow: 0 2px 6px #54212c44;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  width: 100%;
+  height: 100%;
+}
+.punto:after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 7px;
+  height: 7px;
+  background: white;
+  border-radius: 50%;
+}
+.pais {
+  letter-spacing: 1.6px;
+  font-size: 10px;
+  text-align: center;
+  color: #6d6660;
+  font-weight: bold;
+}
+.leaflet-popup-content {
+  font: 15px/1.5 Arial;
+  max-width: 245px;
+}
+.leaflet-popup-content a,
+#aviso a {
+  color: var(--frambuesa);
+}
+#aviso {
+  margin: 15px 0 10px;
+  font-size: 14px;
+  color: #604752;
+}
+#lugares {
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin-bottom: 22px;
+}
+#lugares button {
+  padding: 5px 0;
+  font-size: 15px;
+}
+#lugares button:before {
+  content: "●";
+  color: var(--frambuesa);
+  margin-right: 7px;
+}
+#lugares button:hover {
+  text-decoration: underline;
+}
+.grupo {
+  background: var(--frambuesa);
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 0 0 4px #bf1e622e;
+  border-radius: 50%;
+  font: bold 14px/25px Arial;
+  text-align: center;
+}
+.leaflet-popup-content div + div {
+  border-top: 1px solid #eadbdc;
+  padding-top: 6px;
+  margin-top: 6px;
+}
+nav button { text-wrap: balance; }

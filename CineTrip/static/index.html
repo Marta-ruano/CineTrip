@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>CineTrip · Mapa</title>
+    <link rel="stylesheet" href="recursos/leaflet.css" />
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <div class="marca"><span>★</span> CineTrip</div>
+      <div class="busqueda">
+        <form>
+          <input
+            type="search"
+            aria-label="Buscar película o serie"
+            placeholder="Busca una película o serie"
+            minlength="2"
+            maxlength="100"
+            required
+            autocomplete="off"
+          /><button>Buscar</button>
+        </form>
+        <div id="resultados" hidden></div>
+      </div>
+    </header>
+    <main>
+      <h1>Mapa</h1>
+      <div id="filtro" hidden><strong></strong><button>Ver todas</button></div>
+      <div id="mapa" aria-label="Mapa de lugares de rodaje"></div>
+      <div id="aviso" role="status"></div>
+      <div id="lugares"></div>
+      <h2>Películas y series</h2>
+      <nav aria-label="Filtrar por título"></nav>
+    </main>
+    <script src="recursos/leaflet.js"></script>
+    <script src="recursos/mapa.js"></script>
+    <script src="mapa.js"></script>
+    <script src="buscar.js"></script>
+  </body>
+</html>
