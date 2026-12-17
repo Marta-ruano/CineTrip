@@ -1,299 +1,137 @@
-<h1 align="center">CineTrip</h1>
+# CineTrip
 
-<p align="center">
-  <strong>Movie & TV Series Filming Locations</strong>
-</p>
+**Movie & TV Series Filming Locations**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-B8D8F0?style=for-the-badge&logo=python&logoColor=354A5F">
-  <img src="https://img.shields.io/badge/FastAPI-BCE3D7?style=for-the-badge&logo=fastapi&logoColor=354A5F">
-  <img src="https://img.shields.io/badge/SQLite-CAC5ED?style=for-the-badge&logo=sqlite&logoColor=354A5F">
-  <img src="https://img.shields.io/badge/Wikidata-F4C6D7?style=for-the-badge&logo=wikidata&logoColor=354A5F">
-  <img src="https://img.shields.io/badge/Leaflet-C2E2D0?style=for-the-badge&logo=leaflet&logoColor=354A5F">
-</p>
+![Python](https://img.shields.io/badge/Python-D4E5F7?style=flat-square&logo=python&logoColor=365C80)
+![Data Engineering](https://img.shields.io/badge/Data%20Engineering-F7D5E3?style=flat-square)
+![Data Visualization](https://img.shields.io/badge/Data%20Visualization-E5DAF5?style=flat-square)
+![Open Data](https://img.shields.io/badge/Open%20Data-D4E5F7?style=flat-square)
 
-<p align="center">
-  A personal project combining cinema, travel and data engineering through an interactive map of filming locations.
-</p>
+Personal project focused on exploring real filming locations from movies and TV series through an interactive map using open data.
 
----
+Developed as a personal initiative to combine two of my main interests, cinema and travelling, with the knowledge acquired during my Data and Systems Engineering degree at Universidad Politécnica de Madrid.
 
 ## About the project
 
 Have you ever watched a movie and wondered where it was actually filmed?
 
-CineTrip is a web application that allows users to discover and explore real filming locations from movies and TV series around the world.
+CineTrip is a web application that allows users to search for movies and TV series and explore their filming locations through an interactive world map.
 
-The idea behind this project came from two of my personal interests, cinema and travelling, and my curiosity about how open data could be used to connect them.
+The application retrieves geographical information from Wikidata, processes the data using Python and Pandas, and stores the information in a SQLite database.
 
-The application retrieves geographical information from Wikidata, processes the extracted data using Python, stores it in a relational database and displays the results on an interactive map.
-
-This personal project allowed me to put into practice concepts related to data engineering, databases, API integration and geographical data visualisation.
+FastAPI connects the backend with the web interface, while Leaflet allows users to explore filming locations and navigate between different geographical areas.
 
 ## Application preview
 
-<p align="center">
-  <img src="docs/mapa.png" width="950" alt="CineTrip application preview">
-</p>
+![CineTrip](./CineTrip_Carteles.png)
 
-## Main features
+## Objectives
 
-- Search for movies and TV series through Wikidata.
-- Explore real filming locations on an interactive world map.
-- Browse a selection of movies and TV series through their posters.
-- Filter geographical locations by title.
-- Discover locations shared by different productions.
-- Access additional information through Wikidata.
-- Explore a local catalogue without an internet connection.
-- Update the local database through an ETL process.
+- Explore and retrieve open data from Wikidata.
+- Process and clean geographical information using Python.
+- Design and implement a relational database.
+- Develop an ETL process for data extraction, transformation and loading.
+- Integrate a REST API with an interactive web application.
+- Represent geographical data through an interactive map.
 
-## Movies & TV Series
-
-The initial catalogue includes seven productions filmed in different parts of the world.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="static/carteles/Q188850.jpg" width="120"><br>
-      <sub>Mamma Mia!</sub>
-    </td>
-    <td align="center">
-      <img src="static/carteles/Q20856802.jpg" width="120"><br>
-      <sub>La La Land</sub>
-    </td>
-    <td align="center">
-      <img src="static/carteles/Q13417189.jpg" width="120"><br>
-      <sub>Interstellar</sub>
-    </td>
-    <td align="center">
-      <img src="static/carteles/Q79784.jpg" width="120"><br>
-      <sub>Friends</sub>
-    </td>
-    <td align="center">
-      <img src="static/carteles/Q229808.jpg" width="120"><br>
-      <sub>The Amazing Spider-Man</sub>
-    </td>
-    <td align="center">
-      <img src="static/carteles/Q163872.jpg" width="120"><br>
-      <sub>The Dark Knight</sub>
-    </td>
-    <td align="center">
-      <img src="static/carteles/Q42051.jpg" width="120"><br>
-      <sub>Star Wars III</sub>
-    </td>
-  </tr>
-</table>
-
-The included dataset contains:
-
-| Movies & TV Series | Unique Locations | Filming Relationships |
-|:---:|:---:|:---:|
-| 7 | 21 | 24 |
-
-Additional productions can be explored through the Wikidata search functionality, depending on the availability of filming location data.
+---
 
 ## Project workflow
 
 ### 📁 01 — Data Extraction
 
-The initial catalogue is defined in `data/titulos.json`, which contains the Wikidata identifiers, display names and search aliases of the selected movies and TV series.
+The first stage focuses on retrieving information about movies, TV series and their filming locations through the Wikidata API.
 
-The `wikidata.py` module retrieves information through the public Wikidata API using two main properties.
+Each production is associated with a unique Wikidata identifier, which allows the application to retrieve its filming locations and geographical coordinates.
 
-| Property | Description |
-|---|---|
-| [P915](https://www.wikidata.org/wiki/Property:P915) | Filming location |
-| [P625](https://www.wikidata.org/wiki/Property:P625) | Geographical coordinates |
+The extracted information is stored in JSON format for further processing.
 
-The first property connects each production with its filming locations, while the second provides the corresponding latitude and longitude.
+![Python](https://img.shields.io/badge/Python-D4E5F7?style=flat-square)
+![Wikidata](https://img.shields.io/badge/Wikidata-D4E5F7?style=flat-square)
+![JSON](https://img.shields.io/badge/JSON-D4E5F7?style=flat-square)
+![Open Data](https://img.shields.io/badge/Open%20Data-D4E5F7?style=flat-square)
 
-This distinction makes it possible to explore the actual filming locations rather than the fictional settings of the story.
+### 📁 02 — Data Processing & Storage
 
-The extracted information is stored in `data/rodajes.json` before being processed.
+Once the information has been extracted, Pandas is used to clean and transform the original data.
 
-![Wikidata](https://img.shields.io/badge/Wikidata-B8D8F0?style=flat-square)
-![API](https://img.shields.io/badge/API_Integration-CAC5ED?style=flat-square)
-![JSON](https://img.shields.io/badge/JSON-F4C6D7?style=flat-square)
-![Open Data](https://img.shields.io/badge/Open_Data-BCE3D7?style=flat-square)
+This stage includes handling missing values, validating geographical coordinates, removing duplicates and preparing the information for storage.
 
-### 📁 02 — Data Cleaning & Transformation
+The processed data is stored in a relational SQLite database containing movies, filming locations and the relationships between them.
 
-The extracted data is processed using Pandas through the `etl.py` script.
+![Pandas](https://img.shields.io/badge/Pandas-F7D5E3?style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-F7D5E3?style=flat-square)
+![ETL](https://img.shields.io/badge/ETL-F7D5E3?style=flat-square)
+![Data Cleaning](https://img.shields.io/badge/Data%20Cleaning-F7D5E3?style=flat-square)
 
-Before loading the information into the database, several preprocessing operations are performed.
+### 📁 03 — Backend Development
 
-- Normalising location names.
-- Converting latitude and longitude into numerical values.
-- Removing missing or invalid coordinates.
-- Validating geographical coordinate ranges.
-- Removing duplicated production-location pairs.
-- Checking that all titles have valid filming location data.
+The backend was developed using FastAPI to manage communication between the database, Wikidata and the web interface.
 
-A local copy of the extracted dataset is maintained to allow the database to be rebuilt without making new API requests.
+The application retrieves the initial catalogue from SQLite and allows users to search for additional movies and TV series directly through Wikidata.
 
-![Python](https://img.shields.io/badge/Python-B8D8F0?style=flat-square)
-![Pandas](https://img.shields.io/badge/Pandas-CAC5ED?style=flat-square)
-![ETL](https://img.shields.io/badge/ETL-BCE3D7?style=flat-square)
-![Data Cleaning](https://img.shields.io/badge/Data_Cleaning-F4C6D7?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-E5DAF5?style=flat-square)
+![REST API](https://img.shields.io/badge/REST%20API-E5DAF5?style=flat-square)
+![Uvicorn](https://img.shields.io/badge/Uvicorn-E5DAF5?style=flat-square)
 
-### 📁 03 — Relational Database
+### 📁 04 — Interactive Data Visualization
 
-Once the information has been processed, it is stored in a SQLite database.
+The web interface was developed using HTML, CSS and JavaScript, together with Leaflet for geographical data visualisation.
 
-The database is organised into three tables.
+Users can select a movie, explore its filming locations, interact with geographical markers and discover where different productions were filmed.
 
-| Table | Description |
-|---|---|
-| `obras` | Movies and TV series, including their identifiers, titles and search aliases. |
-| `lugares` | Filming locations, names and geographical coordinates. |
-| `rodajes` | Relationships between productions and filming locations, including their data source. |
+Nearby locations are grouped to make the information easier to explore.
 
-The database follows a many-to-many relationship, as a production can be filmed in several locations and the same location can appear in different productions.
+![JavaScript](https://img.shields.io/badge/JavaScript-D4E5F7?style=flat-square)
+![Leaflet](https://img.shields.io/badge/Leaflet-D4E5F7?style=flat-square)
+![HTML](https://img.shields.io/badge/HTML-D4E5F7?style=flat-square)
+![CSS](https://img.shields.io/badge/CSS-D4E5F7?style=flat-square)
 
-The `rodajes` table uses a composite primary key to prevent duplicated relationships.
+---
 
-#### Database schema
+## Main features
 
-```mermaid
-erDiagram
-    OBRAS ||--o{ RODAJES : has
-    LUGARES ||--o{ RODAJES : appears_in
+| Feature | Description |
+| :--- | :--- |
+| Interactive Map | Explore filming locations around the world. |
+| Movie Search | Search for additional movies and TV series through Wikidata. |
+| Movie Catalogue | Browse a selection of productions through their posters. |
+| Geographical Markers | Discover filming locations and associated productions. |
+| Location Filtering | Display the filming locations of a selected movie or TV series. |
+| Offline Access | Explore the local catalogue and general world map without an internet connection. |
+| Data Updates | Update the local database through the ETL process. |
 
-    OBRAS {
-        TEXT id PK
-        TEXT titulo
-        TEXT alias
-    }
+## Movies & TV Series
 
-    LUGARES {
-        TEXT id PK
-        TEXT nombre
-        REAL lat
-        REAL lon
-    }
+The initial catalogue includes seven productions filmed in different parts of the world.
 
-    RODAJES {
-        TEXT obra PK, FK
-        TEXT lugar PK, FK
-        TEXT fuente
-    }
-```
+| Mamma Mia! | La La Land | Interstellar | Friends |
+| :---: | :---: | :---: | :---: |
+| ![Mamma Mia](./static/carteles/Q188850.jpg) | ![La La Land](./static/carteles/Q20856802.jpg) | ![Interstellar](./static/carteles/Q13417189.jpg) | ![Friends](./static/carteles/Q79784.jpg) |
 
-The ETL process rebuilds the three tables within a single database transaction to maintain data consistency.
+| The Amazing Spider-Man | The Dark Knight | Star Wars III |
+| :---: | :---: | :---: |
+| ![Spider-Man](./static/carteles/Q229808.jpg) | ![The Dark Knight](./static/carteles/Q163872.jpg) | ![Star Wars](./static/carteles/Q42051.jpg) |
 
-![SQLite](https://img.shields.io/badge/SQLite-B8D8F0?style=flat-square)
-![SQL](https://img.shields.io/badge/SQL-F4C6D7?style=flat-square)
-![Databases](https://img.shields.io/badge/Relational_Databases-CAC5ED?style=flat-square)
-
-### 📁 04 — Backend & API Development
-
-The backend is developed using FastAPI and is responsible for connecting the database, Wikidata and the web interface.
-
-The application provides three main API endpoints.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/peliculas` | Retrieves the local catalogue and its filming locations. |
-| `GET` | `/api/buscar` | Searches for movies and TV series on Wikidata. |
-| `GET` | `/api/rodajes/{codigo}` | Retrieves filming locations using a Wikidata identifier. |
-
-The local catalogue is retrieved directly from SQLite, while additional searches are performed through the Wikidata API.
-
-These additional results are displayed temporarily and are not permanently stored in the database.
-
-Interactive API documentation is available through Swagger UI once the application is running.
-
-![FastAPI](https://img.shields.io/badge/FastAPI-BCE3D7?style=flat-square)
-![REST](https://img.shields.io/badge/REST_API-B8D8F0?style=flat-square)
-![Uvicorn](https://img.shields.io/badge/Uvicorn-CAC5ED?style=flat-square)
-![Swagger](https://img.shields.io/badge/Swagger_UI-F4C6D7?style=flat-square)
-
-### 📁 05 — Interactive Data Visualization
-
-The frontend is developed using HTML, CSS and JavaScript, together with Leaflet for geographical data visualisation.
-
-The interactive map allows users to:
-
-- Explore filming locations through individual markers.
-- Select movies and TV series using their posters.
-- Zoom in on specific geographical areas.
-- Identify nearby locations through grouped markers.
-- View the productions associated with each location.
-- Access the corresponding Wikidata entries.
-
-The `static/mapa.js` module manages the geographical representation of the data, while `static/buscar.js` handles the search functionality.
-
-Searches first check the local catalogue. Additional queries are sent to the backend to retrieve information from Wikidata.
-
-![JavaScript](https://img.shields.io/badge/JavaScript-F5E6AE?style=flat-square)
-![Leaflet](https://img.shields.io/badge/Leaflet-BCE3D7?style=flat-square)
-![HTML](https://img.shields.io/badge/HTML-F4C6D7?style=flat-square)
-![CSS](https://img.shields.io/badge/CSS-B8D8F0?style=flat-square)
-
-## Data pipeline
-
-The project follows an ETL process to extract, transform and load geographical information before displaying it on the map.
-
-```mermaid
-flowchart LR
-    A[Wikidata API] --> B[Data Extraction]
-    B --> C[Data Cleaning]
-    C --> D[SQLite Database]
-    D --> E[FastAPI]
-    E --> F[Interactive Map]
-
-    style A fill:#B8D8F0,stroke:#8FB4D4,color:#26364A
-    style B fill:#CAC5ED,stroke:#ABA4D9,color:#26364A
-    style C fill:#F4C6D7,stroke:#DDA2BA,color:#26364A
-    style D fill:#BCE3D7,stroke:#92C7B7,color:#26364A
-    style E fill:#B8D8F0,stroke:#8FB4D4,color:#26364A
-    style F fill:#CAC5ED,stroke:#ABA4D9,color:#26364A
-```
-
-## SQL query example
-
-### Which locations are shared by different productions?
-
-The relational database makes it possible to explore connections between movies and filming locations.
-
-The following SQL query identifies locations that appear in more than one production.
-
-```sql
-SELECT
-    l.nombre,
-    COUNT(*) AS total,
-    GROUP_CONCAT(o.titulo, ', ') AS titulos
-FROM rodajes r
-JOIN obras o ON r.obra = o.id
-JOIN lugares l ON r.lugar = l.id
-GROUP BY l.id, l.nombre
-HAVING COUNT(*) > 1
-ORDER BY total DESC;
-```
-
-With the included dataset, the query returns the following result.
-
-| Location | Productions | Titles |
-|---|:---:|---|
-| Los Ángeles | 4 | Interstellar, The Dark Knight, La La Land, The Amazing Spider-Man |
+Additional movies and TV series can be explored through the search functionality, depending on the information available on Wikidata.
 
 ## Tools & Libraries
 
 | Technology | Purpose |
-|---|---|
+| :--- | :--- |
 | Python | Backend development and data processing. |
-| Pandas | Data cleaning, transformation and preprocessing. |
+| Pandas | Data cleaning, manipulation and transformation. |
 | SQLite | Relational database management. |
-| SQL | Data storage and relational queries. |
-| FastAPI | REST API development. |
-| Uvicorn | ASGI server for running the application. |
-| Wikidata | Open data extraction. |
-| JSON | Storage and exchange of structured data. |
-| Leaflet | Interactive geographical visualisation. |
-| OpenStreetMap | Detailed geographical map tiles. |
-| Natural Earth | World geographical data. |
+| FastAPI | REST API development and backend integration. |
+| Uvicorn | Local server for running the application. |
+| Wikidata | Open data extraction and geographical information. |
+| Leaflet | Interactive geographical data visualisation. |
+| OpenStreetMap | Detailed geographical maps. |
+| Natural Earth | World map geographical data. |
 | HTML & CSS | Web structure and interface design. |
 | JavaScript | User interaction and communication with the backend. |
+
+---
 
 ## Project structure
 
@@ -301,119 +139,85 @@ With the included dataset, the query returns the following result.
 CineTrip/
 │
 ├── data/
-│   ├── titulos.json        # Initial catalogue and search aliases
+│   ├── titulos.json        # Movie and TV series catalogue
 │   ├── rodajes.json        # Extracted filming location data
 │   └── cinetrip.db         # SQLite database generated locally
 │
-├── docs/
-│   └── mapa.png            # Application screenshot
-│
 ├── static/
 │   ├── carteles/           # Movie and TV series posters
-│   ├── recursos/           # Map resources and external libraries
+│   ├── recursos/           # Map resources and libraries
 │   ├── index.html          # Main web interface
 │   ├── estilo.css          # Application styling
-│   ├── mapa.js             # Interactive map functionality
+│   ├── mapa.js             # Interactive map
 │   └── buscar.js           # Search functionality
 │
 ├── main.py                 # FastAPI application
 ├── wikidata.py             # Wikidata API integration
-├── etl.py                  # ETL process
+├── etl.py                  # Data processing and database generation
 ├── requirements.txt        # Python dependencies
 ├── CREDITOS.txt            # Image sources and credits
+├── CineTrip_Carteles.png   # Application preview
 ├── .gitignore
 └── README.md
 ```
+
+## Data sources
+
+The project uses publicly available geographical information and open datasets.
+
+- [Wikidata](https://www.wikidata.org/) — Filming locations and geographical coordinates.
+- [OpenStreetMap](https://www.openstreetmap.org/) — Detailed geographical maps.
+- [Natural Earth](https://www.naturalearthdata.com/) — World geographical data.
+
+The availability and accuracy of filming locations depend on the information recorded in Wikidata. Some productions may contain incomplete information or general geographical references.
+
+The filming location for Friends was added manually using an additional [published source](https://www.latimes.com/entertainment-arts/tv/story/2020-02-21/friends-reunion-special-hbo-max-jennifer-aniston).
+
+Movie posters belong to their respective copyright holders. Image sources are available in [CREDITOS.txt](./CREDITOS.txt).
+
+---
 
 ## Getting started
 
 ### Requirements
 
 - Python 3.11 or 3.12
-- A web browser
+- Web browser
 - Git (optional)
-- Internet connection for dependency installation, live searches and detailed map tiles
 
-No API key or external database server is required.
-
-### 1. Download the project
-
-Clone the repository using Git.
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Marta-ruano/CineTrip.git
 cd CineTrip
 ```
 
-Alternatively, download the repository as a ZIP file using **Code → Download ZIP** and extract its contents.
-
-Open a terminal inside the extracted project folder, where `main.py` and `requirements.txt` are located.
+Alternatively, download the repository as a ZIP file, extract its contents and open a terminal inside the project folder.
 
 ### 2. Create and activate a virtual environment
 
-<details open>
-<summary><strong>macOS</strong></summary>
-
-<br>
-
-Open Terminal and navigate to the project folder.
-
-If you downloaded the ZIP file, type `cd` followed by a space, drag the extracted project folder into Terminal and press Enter.
+**macOS & Linux**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-</details>
-
-<details>
-<summary><strong>Windows — PowerShell</strong></summary>
-
-<br>
-
-Open the project folder in File Explorer, right-click inside the folder and select **Open in Terminal**.
+**Windows — PowerShell**
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell prevents the activation script from running, use the Command Prompt instructions below.
-
-</details>
-
-<details>
-<summary><strong>Windows — Command Prompt (CMD)</strong></summary>
-
-<br>
-
-Open the project folder in File Explorer, type `cmd` in the address bar and press Enter.
+**Windows — Command Prompt**
 
 ```cmd
 py -m venv .venv
 .venv\Scripts\activate.bat
 ```
 
-</details>
-
-<details>
-<summary><strong>Linux</strong></summary>
-
-<br>
-
-Open a terminal inside the project directory.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-</details>
-
-### 3. Install dependencies
-
-Once the virtual environment is activated, run the following command on any operating system.
+### 3. Install the required libraries
 
 ```bash
 python -m pip install -r requirements.txt
@@ -421,45 +225,37 @@ python -m pip install -r requirements.txt
 
 ### 4. Generate the database
 
-Run the ETL process to retrieve the latest available filming locations from Wikidata, process the information and generate the SQLite database.
+Run the ETL process to retrieve and process the information from Wikidata.
 
 ```bash
 python etl.py
 ```
 
-If Wikidata is unavailable or you prefer to use the included dataset, run the following command instead.
+If Wikidata is unavailable, the database can also be generated using the dataset included in the repository.
 
 ```bash
 python etl.py --local
 ```
 
-This option rebuilds the database using `data/rodajes.json` without making external API requests.
-
 ### 5. Run the application
-
-Start the local server using Uvicorn.
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-Open the following links in your browser.
+Open the application in your browser.
 
-| Service | URL |
-|---|---|
-| Web application | [http://127.0.0.1:8000](http://127.0.0.1:8000) |
-| API documentation | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
+[Open CineTrip](http://127.0.0.1:8000)
 
-> [!IMPORTANT]
-> The application requires the Python server to be running. Do not open `index.html` directly in your browser.
+[View API Documentation](http://127.0.0.1:8000/docs)
 
-To stop the server, press `Ctrl + C` in the terminal.
+The application requires the local server to be running. Do not open `index.html` directly.
+
+To stop the server, press `Ctrl + C`.
 
 ### Running the application again
 
-After the initial installation, dependencies and the database do not need to be recreated every time.
-
-Open a terminal inside the project directory, activate the virtual environment and start the server.
+After the initial installation, activate the virtual environment and start the server.
 
 **macOS & Linux**
 
@@ -482,94 +278,36 @@ python -m uvicorn main:app --reload
 python -m uvicorn main:app --reload
 ```
 
-### Updating the database
+### Updating the data
 
-To retrieve updated information from Wikidata, run the ETL process again with an active internet connection.
+Run `python etl.py` again to update the local database with the latest available information from Wikidata.
 
-```bash
-python etl.py
-```
+The local catalogue and general world map can be accessed offline after installation. Additional searches and detailed street maps require an internet connection.
 
-Database updates are performed manually.
-
-## Online & offline functionality
-
-After the initial installation and database generation, part of the application can be used without an internet connection.
-
-| Feature | Online | Offline |
-|---|:---:|:---:|
-| Local movie catalogue | ✓ | ✓ |
-| Movie posters | ✓ | ✓ |
-| General world map | ✓ | ✓ |
-| Local filming locations | ✓ | ✓ |
-| Local catalogue filters | ✓ | ✓ |
-| Database reconstruction from local data | ✓ | ✓ |
-| Additional Wikidata searches | ✓ | — |
-| Detailed street maps | ✓ | — |
-| Database updates from Wikidata | ✓ | — |
-
-The local Python server must remain active in both cases.
-
-## Data sources
-
-The project uses the following geographical and open data sources.
-
-| Source | Description |
-|---|---|
-| [Wikidata](https://www.wikidata.org/) | Filming locations, geographical coordinates and production identifiers. |
-| [Natural Earth](https://www.naturalearthdata.com/) | World map geographical data. |
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Detailed map tiles and geographical information. |
-| [Leaflet](https://leafletjs.com/) | Interactive mapping library. |
-
-Wikidata provides structured data under the CC0 licence. Natural Earth geographical data is in the public domain.
-
-Movie posters belong to their respective copyright holders. Image sources and additional credits are available in [CREDITOS.txt](CREDITOS.txt).
-
-## Limitations
-
-The availability and accuracy of filming locations depend on the information recorded in Wikidata.
-
-Some of the current limitations include:
-
-- Incomplete filming location information for certain productions.
-- Locations represented by general city, regional or country coordinates instead of exact filming addresses.
-- Search results dependent on English and Spanish descriptions.
-- Additional search results are not permanently stored in the local database.
-- Database updates must be executed manually.
-
-For *Friends*, the filming location was not available through the corresponding P915 property when the dataset was collected. Warner Bros. Studios in Burbank was included manually using an additional [published source](https://www.latimes.com/entertainment-arts/tv/story/2020-02-21/friends-reunion-special-hbo-max-jennifer-aniston).
-
-## Future improvements
-
-- Expand the local movie and TV series catalogue.
-- Search for productions by city or country.
-- Implement automatic database updates.
-- Integrate additional open data sources to improve geographical coverage.
-- Explore geographical patterns across different productions.
-- Include more precise filming locations when available.
+---
 
 ## Technologies
 
 **Data Engineering**
 
-Python · Pandas · ETL · JSON · Data Cleaning · Data Transformation
+`Python` · `Pandas` · `ETL` · `JSON` · `Data Cleaning` · `Data Transformation`
 
 **Databases**
 
-SQLite · SQL · Relational Databases
+`SQLite` · `SQL` · `Relational Databases`
 
 **Backend Development**
 
-FastAPI · REST API · Uvicorn
+`FastAPI` · `REST API` · `Uvicorn`
 
 **Frontend & Data Visualization**
 
-HTML · CSS · JavaScript · Leaflet · OpenStreetMap
+`HTML` · `CSS` · `JavaScript` · `Leaflet`
 
 **Open Data**
 
-Wikidata · Natural Earth
+`Wikidata` · `OpenStreetMap` · `Natural Earth`
 
 **Development Environment**
 
-Git · GitHub · Visual Studio Code
+`Visual Studio Code` · `Git` · `GitHub`
